@@ -1,6 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import 'bootstrap/dist/css/bootstrap.min.css'
+import "@fontsource/playfair-display/600.css";
+import "@fontsource/playfair-display/400-italic.css";
 import './index.css'
 import App from './App.jsx'
 

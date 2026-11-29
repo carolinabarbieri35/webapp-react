@@ -1,5 +1,6 @@
 import { Outlet } from "react-router";
 import AppHeader from "./AppHeader";
+import AppFooter from "./AppFooter";
 
 export default function AppLayout() {
   return (
@@ -8,7 +9,7 @@ export default function AppLayout() {
      <main className="flex-grow-1">
       <Outlet />
      </main>
-     <footer>App footer</footer>
+     <AppFooter />
     </div>
   )
 }
