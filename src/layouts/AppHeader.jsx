@@ -16,6 +16,10 @@ const navLinks = [{
   label : 'Cart',
   path : '/cart',
  },
+ {
+  label : 'New Product',
+  path : '/new-product'
+ },
 ];
 
 
