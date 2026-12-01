@@ -1,4 +1,8 @@
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
+
+export default function AppHeader() {
+  const location = useLocation();
+  const productId = localStorage.getItem("lastProductId") || "1";
 
 const navLinks = [{
  label : 'HomePage',
@@ -6,7 +10,7 @@ const navLinks = [{
 },
  {
   label : 'Product',
-  path : '/product',
+  path : `/product/${productId}`,
  },
  {
   label : 'Cart',
@@ -14,7 +18,7 @@ const navLinks = [{
  },
 ];
 
-export default function AppHeader() {
+
   return (
     <header className="sticky-top bg-white border-bottom border-light-subtle">
      <nav className="navbar navbar-expand-md py-3">
@@ -39,10 +43,12 @@ export default function AppHeader() {
        <li key={item.label} className="nav-item">
         <NavLink
         to={item.path}
-        className={({isActive}) =>
-          `nav-link text-uppercase small fw-medium tracking-wide ${isActive ? "active text-dark fw-semibold" : "text-secondary"
+        className={({isActive}) => {
+          const isProductRoute = item.label === "Product" && location.pathname.startsWith("/product/");
+          const activeState = isActive || isProductRoute;
+         return `nav-link text-uppercase small fw-medium tracking-wide ${activeState ? "active text-dark fw-semibold" : "text-secondary"
         }`
-}
+}}
 >
  {item.label}
  </NavLink>

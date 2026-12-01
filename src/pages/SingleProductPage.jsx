@@ -1,11 +1,12 @@
 import { useEffect } from "react";
 import { useState } from "react"
-import { Link, useParams } from "react-router"
+import { Link, useNavigate, useParams } from "react-router"
 import { backendApi } from "../libs/vars";
 import Loader from "../components/ui/Loader";
 
 export default function SingleProductPage() {
  const {id} = useParams()
+ const navigate =  useNavigate()
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(false)
@@ -20,11 +21,17 @@ export default function SingleProductPage() {
     try {
    const response = await fetch(`${backendApi}product/${id}`)
    if(!response.ok) {
+    if(response.status===404){
+     navigate('/404');
+     return;
+    } else{
     throw new Error('Error fetching data, please try later');
+   }
    }
 
    const data = await response.json()
    setProduct(data);
+   localStorage.setItem("lastProductId", id);
    }catch (e) {
     console.log(e.message);
     setError(e.message) 
@@ -34,7 +41,7 @@ export default function SingleProductPage() {
    }
 
    fetchProduct()
-  }, [id])
+  }, [id, navigate])
 
 
 
