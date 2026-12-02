@@ -122,18 +122,25 @@ export default function SingleProductPage() {
               </p>
             </div>
 
-            <div className="d-grid gap-3 d-sm-flex">
+            <div className="d-grid gap-3">
               <button
                 type="button"
                 className="btn btn-dark rounded-0 px-5 py-3 text-uppercase small fw-semibold"
-                style={{ letterSpacing: "0.1em" }}
+                style={{ letterSpacing: "0.1em", minWidth: "260px" }}
               >
                 Aggiungi al carrello
               </button>
+          <Link to={`/update-product/${id}`} className="btn btn-dark rounded-0 px-5 py-3 text-uppercase small fw-semibold"
+          style={{ letterSpacing: "0.1em", minWidth: "260px"  }}>Modifica il prodotto</Link>
+         
+          
+          <DeleteProduct id={id} /> 
             </div>
           </div>
-          <DeleteProduct id={id} /> 
-        </div>
+          
+
+          </div>
+        
       )}
     </section>
   );
