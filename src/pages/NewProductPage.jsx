@@ -1,8 +1,10 @@
 import { useEffect } from "react"
 import { useState } from "react"
 import { backendApi } from "../libs/vars";
+import { useNavigate } from "react-router";
 
 export default function NewProductPage() {
+ const navigate =  useNavigate()
  const [fields, setFields] = useState({
   name : '',
   description: '',
@@ -24,12 +26,29 @@ useEffect(() => {
  fetchCategory()
 }, []);
 
+async function handleSubmit(e) {
+ e.preventDefault()
+
+const response = await fetch(`${backendApi}product`, {
+ method : 'POST',
+ body : JSON.stringify(fields),
+ headers :{
+  // tipo di content che viaggia dal nostro browser al server
+  'Content-Type' : 'application/json' 
+ }
+});
+// navigate ci porta sulla pagina appena creata
+const data = await response.json();
+navigate(`/product/${data.id}`)
+
+}
+
 
   return (
     <section>
      <h1>post new product</h1>
 
-     <form >
+     <form onSubmit={handleSubmit}  >
 
       {/* name */}
       <div className="mb-3">
@@ -110,7 +129,8 @@ useEffect(() => {
       {/* category */}
       <div className="mb-3">
        <label htmlFor="category" className="form-label">Categoria del prodotto</label>
-       <select id="category"
+       <select 
+       id="category"
        className="form-select"
        value={fields.categoryId}
        onChange={e => setFields(actual => ({...actual, categoryId: Number(e.target.value)}))}>
@@ -120,6 +140,10 @@ useEffect(() => {
         ))}
        </select>
       </div>
+
+      {/* submit button */}
+      <button type="submit" className="btn btn-info">Crea nuovo prodotto
+      </button>
 
 
 
