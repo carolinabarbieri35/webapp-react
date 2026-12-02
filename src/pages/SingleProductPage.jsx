@@ -3,6 +3,7 @@ import { useState } from "react"
 import { Link, useNavigate, useParams } from "react-router"
 import { backendApi } from "../libs/vars";
 import Loader from "../components/ui/Loader";
+import DeleteProduct from "../components/feature/DeleteProduct";
 
 export default function SingleProductPage() {
  const {id} = useParams()
@@ -131,6 +132,7 @@ export default function SingleProductPage() {
               </button>
             </div>
           </div>
+          <DeleteProduct id={id} /> 
         </div>
       )}
     </section>
