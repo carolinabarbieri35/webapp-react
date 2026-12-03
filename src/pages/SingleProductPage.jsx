@@ -122,7 +122,7 @@ export default function SingleProductPage() {
               </p>
             </div>
 
-            <div className="d-grid gap-3">
+            <div className="d-flex flex-column align-items-end gap-3">
               <button
                 type="button"
                 className="btn btn-dark rounded-0 px-5 py-3 text-uppercase small fw-semibold"
