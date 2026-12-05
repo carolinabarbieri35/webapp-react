@@ -9,7 +9,7 @@ export default function ProductForm({updateId}) {
   name : '',
   description: '',
   price : '',
-  images: '',
+  images: null,
   isActive : true,
   categoryId : 0,
  })
@@ -22,15 +22,41 @@ export default function ProductForm({updateId}) {
   const data  = await response.json();
  
   setCategory(data);
+
+  if(updateId) {
+   const response = await fetch(`${backendApi}product/${updateId}`);
+   const data = await response.json();
+   setFields({
+    name : data.name,
+    description : data.description,
+    price: data.price,
+    images : data.images,
+    isActive : data.isActive,
+    categoryId : data.category.id,
+   });
+  } else {
+   setFields (actual => ({...actual, categoryId:data[0].id}));
+  }
  }
+
+
  fetchCategory()
- }, []);
+ }, [updateId]);
  
  async function handleSubmit(e) {
- e.preventDefault()
- 
- const response = await fetch(`${backendApi}product`, {
- method : 'POST',
+ e.preventDefault();
+
+
+ const callURL = updateId
+ ? `${backendApi}product/${updateId}`
+ : `${backendApi}product`;
+
+ const method = updateId ? 'PATCH' : 'POST';
+
+
+ // fetch
+ const response = await fetch(callURL, {
+ method, 
  body : JSON.stringify(fields),
  headers :{
   // tipo di content che viaggia dal nostro browser al server
@@ -95,12 +121,13 @@ export default function ProductForm({updateId}) {
        <label htmlFor="images" className="form-label">Immagine</label>
        <input 
        id="images"
-       type="url"
+       type="file"
        className="form-control"
-       placeholder="https://esempio.com/foto.jpeg"
-       value= {fields.images}
-       onChange={e =>
-        setFields(actual => ({...actual, images: e.target.value}))
+       accept="images/*"
+       onChange={(e) =>
+        setFields(actual => ({...actual, images: e.target.files[0],
+         
+        }))
        }
         />
       </div>
